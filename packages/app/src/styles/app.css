@@ -165,7 +165,7 @@ button, input, select, textarea {
 
 .hero-state {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.6rem;
   padding: 1rem;
   min-height: 100vh;
   align-content: start;
@@ -253,11 +253,20 @@ button, input, select, textarea {
 
 .asset-strip {
   display: flex;
-  gap: 6px;
+  gap: 4px;
   overflow-x: auto;
-  padding: 2px;
+  padding: 4px 2px;
   scrollbar-width: thin;
   scrollbar-color: var(--studio-border) transparent;
+}
+
+.asset-strip::-webkit-scrollbar {
+  height: 4px;
+}
+
+.asset-strip::-webkit-scrollbar-thumb {
+  background: var(--studio-border);
+  border-radius: 2px;
 }
 
 .asset-thumb {
@@ -300,13 +309,11 @@ button, input, select, textarea {
 
 .action-bar {
   display: flex;
-  gap: 4px;
+  gap: 2px;
   flex-wrap: wrap;
   align-items: center;
-  padding: 0.5rem 0.75rem;
-  background: color-mix(in oklch, var(--studio-panel) 90%, transparent);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--studio-border);
+  padding: 0.4rem 0.5rem;
+  background: var(--studio-panel-strong);
   border-radius: var(--studio-radius-lg);
 }
 
@@ -429,13 +436,13 @@ button, input, select, textarea {
 
 .prompt-bar {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   align-items: flex-end;
-  padding: 0.5rem;
+  padding: 0.65rem 0.75rem;
   background: var(--studio-panel);
   border: 1px solid var(--studio-border);
   border-radius: var(--studio-radius-lg);
-  transition: box-shadow 150ms ease;
+  transition: box-shadow 150ms ease, border-color 150ms ease;
 }
 
 .prompt-bar:focus-within {
@@ -447,11 +454,11 @@ button, input, select, textarea {
   flex: 1;
   border: 0;
   background: none;
-  padding: 0.4rem 0.5rem;
+  padding: 0.25rem 0.35rem;
   font-size: 0.85rem;
-  line-height: 1.5;
-  resize: none;
-  min-height: 1.5rem;
+  line-height: 1.55;
+  resize: vertical;
+  min-height: 3.6rem;
 }
 
 .prompt-bar__input:focus {
@@ -464,12 +471,13 @@ button, input, select, textarea {
   background: var(--studio-accent);
   color: oklch(0.97 0 0);
   cursor: pointer;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--studio-radius);
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  align-self: flex-end;
   transition: filter 150ms ease;
 }
 

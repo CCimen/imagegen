@@ -131,7 +131,7 @@ function ImagegenStudio() {
         if (typeof args.model === "string" && args.model) setModel(args.model);
         if (typeof args.aspect_ratio === "string") setAspectRatio(args.aspect_ratio as PublicAspectRatio);
         if (typeof args.quality_profile === "string") setQualityProfile(args.quality_profile as PublicQualityProfile);
-        setStatusMessage("Tool input received — settings applied");
+        setStatusMessage("Settings applied");
       };
       createdApp.ontoolresult = (result) => {
         const structured = result.structuredContent as Partial<ToolResult> | undefined;
@@ -141,7 +141,7 @@ function ImagegenStudio() {
           setStatusMessage(`Asset ${structured.assetId} ready`);
           void refreshAssets(createdApp, structured.assetId);
         } else {
-          setStatusMessage("Tool result received — refreshing assets");
+          setStatusMessage("Loading assets");
           void refreshAssets(createdApp);
         }
         setBusy(null);
@@ -294,7 +294,7 @@ function ImagegenStudio() {
           setStatusMessage(`Generated asset ${structured.assetId}`);
           await refreshAssets(app, structured.assetId);
         } else {
-          setStatusMessage("Image generated — refreshing assets");
+          setStatusMessage("Image generated");
           await refreshAssets(app);
         }
       } else {
@@ -318,7 +318,7 @@ function ImagegenStudio() {
           setStatusMessage(`Edited asset ${structured.assetId}`);
           await refreshAssets(app, structured.assetId);
         } else {
-          setStatusMessage("Image edited — refreshing assets");
+          setStatusMessage("Image edited");
           await refreshAssets(app);
         }
       }
@@ -383,7 +383,7 @@ function ImagegenStudio() {
         setStatusMessage(`Uploaded asset ${structured.assetId}`);
         await refreshAssets(app, structured.assetId);
       } else {
-        setStatusMessage("Upload completed — refreshing assets");
+        setStatusMessage("Upload complete");
         await refreshAssets(app);
       }
     } catch (uploadError) {
@@ -571,7 +571,7 @@ function ImagegenStudio() {
                 </button>
               ) : null}
               <button className="icon-button" onClick={() => setSettingsOpen((s) => !s)} type="button" title="Settings">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2" stroke="currentColor" strokeWidth="1.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/></svg>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6.9 1.5h2.2l.3 1.8a5.2 5.2 0 0 1 1.3.7l1.7-.7 1.1 1.9-1.4 1.1a5.3 5.3 0 0 1 0 1.4l1.4 1.1-1.1 1.9-1.7-.7a5.2 5.2 0 0 1-1.3.7l-.3 1.8H6.9l-.3-1.8a5.2 5.2 0 0 1-1.3-.7l-1.7.7-1.1-1.9 1.4-1.1a5.3 5.3 0 0 1 0-1.4L2.5 5.2l1.1-1.9 1.7.7a5.2 5.2 0 0 1 1.3-.7l.3-1.8Z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/><circle cx="8" cy="8" r="2" stroke="currentColor" strokeWidth="1.3"/></svg>
               </button>
             </div>
           </header>
@@ -718,9 +718,7 @@ function ImagegenStudio() {
               value={prompt}
               onChange={(event) => setPrompt(event.target.value)}
               onKeyDown={handlePromptKeyDown}
-              rows={1}
-              onFocus={(event) => { event.currentTarget.rows = 3; }}
-              onBlur={(event) => { if (!event.currentTarget.value.trim()) event.currentTarget.rows = 1; }}
+              rows={3}
             />
             <button
               className="prompt-bar__submit"
