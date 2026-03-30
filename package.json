@@ -1,0 +1,22 @@
+{
+  "name": "imagegen",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first MCP image generation server with multi-model support and embedded studio UI",
+  "license": "AGPL-3.0-only",
+  "keywords": ["mcp", "image-generation", "openai", "gemini", "studio"],
+  "packageManager": "pnpm@10.5.2",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "pnpm --filter @imagegen/contracts build && pnpm --filter @imagegen/app build && pnpm --filter @imagegen/server build",
+    "check": "pnpm --filter @imagegen/contracts check && pnpm --filter @imagegen/app check && pnpm --filter @imagegen/server check",
+    "dev": "pnpm --filter @imagegen/app build && pnpm --filter @imagegen/server dev",
+    "dev:server": "pnpm --filter @imagegen/server dev",
+    "dev:app": "pnpm --filter @imagegen/app dev",
+    "start": "pnpm --filter @imagegen/app build && pnpm --filter @imagegen/server build && pnpm --filter @imagegen/server start",
+    "test": "pnpm --filter @imagegen/contracts test && pnpm --filter @imagegen/app test && pnpm --filter @imagegen/server test",
+    "test:e2e": "pnpm --filter @imagegen/server test:e2e"
+  }
+}
